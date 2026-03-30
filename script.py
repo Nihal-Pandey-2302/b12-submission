@@ -9,7 +9,7 @@ SECRET = "hello-there-from-b12"
 ENDPOINT = "https://b12.io/apply/submission"
 
 payload = {
-    "action_run_link": "https://github.com/Nihal-Pandey-2302/b12-submission/actions/runs/PLACEHOLDER",
+    "action_run_link": "https://github.com/Nihal-Pandey-2302/b12-submission/actions/runs/23765927628",
     "email": "pandeynihal232@gmail.com",
     "name": "Nihal Pandey",
     "repository_link": "https://github.com/Nihal-Pandey-2302/b12-submission.git",
