@@ -6,9 +6,9 @@ from datetime import datetime, timezone
 import requests
 
 SECRET = "hello-there-from-b12"
-ENDPOINT = "https://b12.io/apply/submission"
+URL = "https://b12.io/apply/submission"
 
-payload = {
+data = {
     "action_run_link": "https://github.com/Nihal-Pandey-2302/b12-submission/actions/runs/23765927628",
     "email": "pandeynihal232@gmail.com",
     "name": "Nihal Pandey",
@@ -17,25 +17,24 @@ payload = {
     "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
 }
 
-# compact, sorted — must match what gets sent
-raw_body = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
+# sort keys, no extra whitespace — same bytes for hashing and sending
+body = json.dumps(data, separators=(",", ":"), sort_keys=True).encode("utf-8")
 
-digest = hmac.new(SECRET.encode("utf-8"), raw_body, hashlib.sha256).hexdigest()
-sig_header = f"sha256={digest}"
+sig = hmac.new(SECRET.encode("utf-8"), body, hashlib.sha256).hexdigest()
 
 headers = {
     "Content-Type": "application/json",
-    "X-Signature-256": sig_header,
+    "X-Signature-256": f"sha256={sig}",
 }
 
-resp = requests.post(ENDPOINT, data=raw_body, headers=headers)
+resp = requests.post(URL, data=body, headers=headers)
 
 print(f"Status: {resp.status_code}")
 print(f"Response: {resp.text}")
 
 try:
-    data = resp.json()
-    if "receipt" in data:
-        print(f"\nReceipt: {data['receipt']}")
+    result = resp.json()
+    if "receipt" in result:
+        print(f"\nReceipt: {result['receipt']}")
 except Exception:
     pass
